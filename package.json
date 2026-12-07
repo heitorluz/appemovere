@@ -12,8 +12,10 @@
     "format:check": "prettier --check .",
     "test": "pnpm -r test",
     "architecture:check": "eslint --config eslint.architecture.config.js .",
+    "constitution:check": "node tooling/checks/constitution.ts",
     "leaks:check": "node tooling/checks/leaks.ts",
     "terms:check": "node tooling/checks/terms.ts",
+    "ai:sync": "node tooling/ai-sync/sync.ts",
     "prepare": "husky"
   },
   "devDependencies": {
