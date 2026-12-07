@@ -4,7 +4,7 @@
 
 Emovere is a private, local-first mobile app (pt-BR, Brazil only in Phase 1) that helps adults record how they are, notice patterns in their own records and bring what they learned to the conversation with their professional. The code computes the patterns; AI, if kept in Phase 2, only writes them as text.
 
-This folder is the product specification: **what** the product is. **How** it is built lives in the [constitution draft](constitution-draft.md). When the two disagree, the disagreement is resolved in the same change, in either direction.
+This folder is the product specification: **what** the product is. **How** it is built lives in the [constitution](../.specify/memory/constitution.md). When the two disagree, the disagreement is resolved in the same change, in either direction.
 
 ## If you are in crisis
 
@@ -48,8 +48,9 @@ Emovere is not an emergency service. In Brazil, call **CVV 188** (24 hours, free
 
 - [ADRs](decisions/adrs.md) — architecture and product decisions ADR-001 to ADR-032.
 - [Hazard log](safety/hazard-log.md) — what can go wrong for the people who use the app, and the protections.
-- [Constitution draft](constitution-draft.md) — the development rules for Spec Kit (v0.2.2).
+- [Constitution](../.specify/memory/constitution.md) — the ratified development rules for Spec Kit, with their [amendment history](../.specify/memory/constitution-history.md).
 - [Spec plan](roadmap/spec-plan.md) — the order of the specs for the app and the AI lab.
+- [Development tooling](development/tooling.md) — the gates, the AI agents and commands, the agent hooks, `pnpm ai:sync` and the GitHub settings, and where each one lives.
 - [Use-case diagrams](diagrams/use-cases.md) — nine diagrams, as PNG and editable Excalidraw files.
 - [Domain class diagram](diagrams/class-diagram.md) — the domain model behind spec `domain-checkin-and-patterns`, with modelling decisions and open questions.
 - [False-insight simulation](research/false-insight-simulation.py) — the synthetic-data simulation behind the insight rule (ADR-022); requires Python 3 and numpy.

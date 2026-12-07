@@ -8,10 +8,10 @@ Development is test-driven (TDD).
 
 Spec-driven development with Spec Kit in both repositories.
 
-- The constitution is derived from this product specification. The draft for review is in [constitution-draft.md](../constitution-draft.md).
+- The constitution is derived from this product specification. It is ratified and lives in [.specify/memory/constitution.md](../../.specify/memory/constitution.md).
 - One spec per journey or screen, with the SP criteria as acceptance criteria.
 - Open questions become `NEEDS CLARIFICATION`. Clinical ones (content, factors, thresholds, help texts) are never filled in by an agent.
-- CI gates for the constitution, architecture, language (SP-04) and data leaks. The definition of done in [Appendix A](appendix-sensitive-feature-dod.md) becomes a checklist.
+- CI gates for the constitution, architecture, language (SP-04) and data leaks; [Development tooling](../development/tooling.md) lists each gate, agent, command and hook and where it lives. The definition of done in [Appendix A](appendix-sensitive-feature-dod.md) becomes a checklist.
 - **One artifact per phase (ADR-032):** each spec produces only `spec.md` (specify and clarify), `plan.md` (decisions, model, contract, manual validation and Constitution Check) and `tasks.md` (tasks, analysis, convergence and review). `research.md`, `data-model.md`, `contracts/`, `quickstart.md` and `checklists/` are not used. Each piece of information lives in one place only (product rules in `docs/`, acceptance in `spec.md`, technical decisions and contracts in `plan.md`, execution and records in `tasks.md`); the other artifacts cite it by ID.
 - **Who decides what (ADR-032):** the agent decides on its own about documentation, process, and anything that `docs/` states clearly, citing the section. These go up to the owner: any new architecture, UX or development-pattern decision; any product rule that is not clear; and any clinical question not yet approved, which also goes to the clinical co-author. Superseded documents and other apps are not valid sources. Each question carries a category, a recommendation and options, in one round per phase. Every artifact ends with `Decided without asking`, which the owner reviews in the manual review and can veto.
 
