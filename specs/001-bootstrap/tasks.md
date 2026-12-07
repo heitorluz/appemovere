@@ -329,6 +329,11 @@ Re-run after `/commit` was added (spec FR-035 and Clarifications; plan D17, D19 
   Manual review by the owner (constitution, Definition of Done per story).
 -->
 
+**Manual validation** (plan, Manual validation):
+
+- MV1 to MV5 — pending (owner).
+- MV6 — passed, 2026-12-07. Draft PR #34 (`001-bootstrap-mv6` → `001-bootstrap`, commit `86656c0`) carried one synthetic violation per job, and CI run 47849570881 failed every job with its finding: `types-lint-format` — `TS2322` in `packages/domain/src/mv6/type-error.ts`; `tests` — `MV6 synthetic violation > fails on purpose`; `architecture` — `no-restricted-imports` on a `domain/` file importing `application/`; `constitution` — `spec-template constitution/decided-without-asking`; `terms` — `terms/sp-04` "você deve" in a pt-BR locale file; `leaks` — `mv6-synthetic.bin leaks/database-header`; `ai-sync` — `.codex/agents/test-writer.toml ai-sync/drift`. `types-lint-format` stops at its first failing step, so its lint (`no-console`) and format violations failed only locally. The leaks file was committed with `--no-verify` on the owner's authorization, after the author check and secretlint passed by hand. The PR was closed without merging and the branch deleted.
+
 **Result**: [approved | changes requested]
 
 **Decided without asking — verdict**: [the owner's verdict on the lines of spec.md, plan.md and this file]
@@ -409,3 +414,4 @@ Re-run after `/commit` was added (spec FR-035 and Clarifications; plan D17, D19 
 - The links of T059 point to `.specify/memory/constitution.md`, and ADR-032 cites its sections instead of draft v0.2.0; `docs/constitution-draft.md` stays as the pointer — source: plan, Decided without asking (labels); principle VIII — reason: the labels named a file that is now only a pointer.
 - T061 ran on a copy of the working tree (tracked and untracked files, not ignored ones) with a fresh git index in a temporary folder — source: process — reason: the branch's new work is not committed yet, so a clone would miss it; nothing was committed.
 - Over every tracked file, the data-file check reads the header only of a regular file: a tracked symlink (stored as its target path), a submodule (a commit id) or a tracked file deleted from the worktree is checked by name only — source: plan Model (Data-file rules); owner request, 2026-12-07 (fix the `EISDIR` crash) — reason: reading through a symlink to a folder crashed the check, and none of these paths puts file content in the repository.
+- The manual validation results sit in `## Review` under **Manual validation**, one line per MV, before the owner's Result and verdict — source: process (T062) — reason: the Review template has no slot for them, and Result and the verdict stay the owner's.
