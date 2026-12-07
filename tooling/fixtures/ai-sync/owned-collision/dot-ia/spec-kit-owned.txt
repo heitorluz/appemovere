@@ -1,0 +1,5 @@
+# Files Spec Kit generates; ai:sync never writes them.
+.specify/**
+.claude/skills/speckit-*/**
+.agents/skills/speckit-*/**
+.agents/skills/sample-review/**
