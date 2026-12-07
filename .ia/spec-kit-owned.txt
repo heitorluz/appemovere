@@ -1,0 +1,13 @@
+# Files Spec Kit generates for each tool (FR-031). `pnpm ai:sync` never writes, changes or
+# deletes them, and stops with an error when a source in .ia/ would write to one of them.
+# `pnpm ai:sync --check` fails when a file listed in .specify/integrations/*.manifest.json is
+# not covered here. One repository-relative path or glob per line.
+
+# Spec Kit itself: scripts, templates, presets, extensions, memory and manifests.
+.specify/**
+
+# Claude Code integration and the git and github extensions.
+.claude/skills/speckit-*/**
+
+# Codex integration and the git and github extensions.
+.agents/skills/speckit-*/**

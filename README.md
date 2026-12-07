@@ -14,7 +14,7 @@ Pre-development: there is no app code yet. This repository holds the product spe
 
 - [Product documentation](docs/README.md) — start here
 - [Spec plan](docs/roadmap/spec-plan.md) — the order of the work
-- [Constitution draft](docs/constitution-draft.md) — the development rules
+- [Constitution](.specify/memory/constitution.md) — the development rules, ratified
 - [Hazard log](docs/safety/hazard-log.md) — what can go wrong for the people who use the app
 
 ## Never commit real data

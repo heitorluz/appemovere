@@ -1,0 +1,14 @@
+{
+  "hooks": [
+    {
+      "event": "PreToolUse",
+      "script": "tooling/hooks/sample-pre.ts",
+      "matcher": { "claude": "Write|Edit|MultiEdit", "codex": "apply_patch|Edit|Write" }
+    },
+    {
+      "event": "PostToolUse",
+      "script": "tooling/hooks/sample-post.ts",
+      "matcher": { "claude": "Write|Edit|MultiEdit", "codex": "apply_patch|Edit|Write" }
+    }
+  ]
+}
