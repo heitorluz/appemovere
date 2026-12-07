@@ -29,12 +29,13 @@ export function git(repository: string, ...args: string[]): void {
 export function runScript(
   script: string,
   args: readonly string[],
-  options: { cwd: string; env?: NodeJS.ProcessEnv },
+  options: { cwd: string; env?: NodeJS.ProcessEnv; input?: string },
 ): ScriptResult {
   const result = spawnSync(process.execPath, [script, ...args], {
     cwd: options.cwd,
     env: { ...process.env, ...options.env },
     encoding: 'utf8',
+    input: options.input,
   });
   return { status: result.status, stdout: result.stdout, stderr: result.stderr };
 }
