@@ -135,8 +135,8 @@ No domain model change: `packages/domain` stays empty (FR-003). The feature intr
 - [x] **MV2** Claude Code hook — in a Claude Code session, ask to create `synthetic.sqlite` and to edit a synthetic locale file containing "você deve" — the write is blocked with the data-file message; the edit returns the term finding.
 - [x] **MV3** Codex hook — trust the project `.codex/` layer and its hooks with `/hooks`, then repeat MV2 in Codex — same results.
 - [x] **MV4** GitHub settings (owner) — branch protection on `main` requiring every job of `gates.yml`; secret scanning with push protection on; every merge and every commit made on the web uses the no-reply address, chosen per operation (`gh pr merge --author-email` or the email selector of the merge box), since the account email stays public for the owner's other projects (owner, 2026-12-07) — the settings page shows the protection and the scanning enabled, and the merge commit of this feature has the no-reply author.
-- [ ] **MV5** Issue forms — open "New issue" on GitHub — only the two forms appear, each showing the warning and the crisis text before any field.
-- [ ] **MV6** Gate failures in CI (SC-002) — one draft PR with a synthetic violation per gate — each job fails with its finding; then close the PR without merging.
+- [x] **MV5** Issue forms — open "New issue" on GitHub — only the two forms appear, besides GitHub's *Blank issue (Maintainers only)* that a maintainer still sees, each form showing the warning and the crisis text before any field.
+- [x] **MV6** Gate failures in CI (SC-002) — one draft PR with a synthetic violation per gate — each job fails with its finding; then close the PR without merging.
 
 ## Constitution Check
 
