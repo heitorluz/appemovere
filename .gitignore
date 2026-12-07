@@ -20,7 +20,8 @@ exports/
 .DS_Store
 Thumbs.db
 .idea/
-.vscode/
+.vscode/*
+!.vscode/extensions.json
 
 # Node and Python
 node_modules/
