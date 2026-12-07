@@ -132,11 +132,11 @@ When an AI agent tries to write a database or export file, its hook calls the da
 
 ### User Story 8 - The editor recommends the right extensions (Priority: P3)
 
-A contributor opening the repository in VS Code is offered the project's recommended extensions and is told which one is unwanted.
+A contributor opening the repository in VS Code is offered the project's recommended extensions and is never offered the unwanted one.
 
 **Why this priority**: convenience that also keeps database viewers and other AI assistants away from the project (principle II); it carries no risk of its own.
 
-**Independent Test**: open the repository in VS Code; the recommendation prompt lists exactly the extensions of FR-040 and marks the unwanted one.
+**Independent Test**: open the repository in VS Code; the workspace recommendations list exactly the extensions of FR-040, and the unwanted one appears in no recommendation list.
 
 **Acceptance Scenarios**:
 

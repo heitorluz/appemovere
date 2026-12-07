@@ -1,4 +1,5 @@
-import { mkdirSync, writeFileSync } from 'node:fs';
+import { mkdirSync, mkdtempSync, rmSync, symlinkSync, writeFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
 import { dirname, join } from 'node:path';
 
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
@@ -70,6 +71,56 @@ describe('agent hooks (FR-036; plan D16, Contract)', () => {
 
       expect(result.status).toBe(0);
       expect(result.stderr).toBe('');
+    });
+
+    it('checks a symlink inside the repository by its own name', () => {
+      write('notes.txt', 'synthetic\n');
+      symlinkSync(join(repository, 'notes.txt'), join(repository, 'notes.db'));
+
+      const result = run(preWrite, claudeEvent(repository, 'Write', 'notes.db'));
+
+      expect(result.stderr).toMatch(/^notes\.db leaks\/blocked-extension — /m);
+    });
+  });
+
+  // macOS names its temporary folder `/tmp`, a symlink to `/private/tmp`, while git reports the
+  // physical root; an agent working in a clone there names files through the symlink.
+  describe('a repository named through a symlink', () => {
+    let link: string;
+
+    beforeEach(() => {
+      link = join(mkdtempSync(join(tmpdir(), 'emovere-link-')), 'repository');
+      symlinkSync(repository, link);
+    });
+
+    afterEach(() => {
+      rmSync(dirname(link), { recursive: true, force: true });
+    });
+
+    const runThroughLink = (script: string, input: string) =>
+      runScript(script, [], { cwd: link, input });
+
+    it('blocks a Claude Code write of synthetic.sqlite', () => {
+      const result = runThroughLink(preWrite, claudeEvent(link, 'Write', 'synthetic.sqlite'));
+
+      expect(result.status).toBe(2);
+      expect(result.stderr).toMatch(/^synthetic\.sqlite leaks\/blocked-extension — /m);
+    });
+
+    it('blocks a write into a folder that does not exist yet', () => {
+      const result = runThroughLink(preWrite, claudeEvent(link, 'Write', 'exports/x.json'));
+
+      expect(result.status).toBe(2);
+      expect(result.stderr).toMatch(/^exports\/x\.json leaks\/blocked-folder — /m);
+    });
+
+    it('reports a forbidden term in a content file', () => {
+      write(locale, '{\n  "home": "Você deve descansar"\n}\n');
+
+      const result = runThroughLink(postWrite, claudeEvent(link, 'Edit', locale));
+
+      expect(result.status).toBe(2);
+      expect(result.stderr).toMatch(/^apps\/mobile\/src\/locales\/pt-BR\.json:2 terms\/sp-04 — /m);
     });
   });
 
