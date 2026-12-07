@@ -336,9 +336,9 @@ Re-run after `/commit` was added (spec FR-035 and Clarifications; plan D17, D19 
 - MV5 — pending: GitHub reads issue forms from the default branch, so they can be checked only after #33 merges. Checked through the GitHub API on 2026-12-07: `main` has no `.github/ISSUE_TEMPLATE/` and no issue template; on `001-bootstrap`, `config.yml` sets `blank_issues_enabled: false` with no contact link, and the only forms are `bug-report.yml` ("Bug report") and `proposal.yml` ("Proposal"), each opening with a markdown block that holds the real-data warning and the crisis text (CVV 188, SAMU 192) before its two text fields. Left for after the merge: the three files on `main`, and the owner opening "New issue".
 - MV6 — passed, 2026-12-07. Draft PR #34 (`001-bootstrap-mv6` → `001-bootstrap`, commit `86656c0`) carried one synthetic violation per job, and CI run 47849570881 failed every job with its finding: `types-lint-format` — `TS2322` in `packages/domain/src/mv6/type-error.ts`; `tests` — `MV6 synthetic violation > fails on purpose`; `architecture` — `no-restricted-imports` on a `domain/` file importing `application/`; `constitution` — `spec-template constitution/decided-without-asking`; `terms` — `terms/sp-04` "você deve" in a pt-BR locale file; `leaks` — `mv6-synthetic.bin leaks/database-header`; `ai-sync` — `.codex/agents/test-writer.toml ai-sync/drift`. `types-lint-format` stops at its first failing step, so its lint (`no-console`) and format violations failed only locally. The leaks file was committed with `--no-verify` on the owner's authorization, after the author check and secretlint passed by hand. The PR was closed without merging and the branch deleted.
 
-**Result**: [approved | changes requested]
+**Result**: approved — owner, 2026-12-07. MV1 to MV3 have not been run yet, and MV4 and MV5 finish after the merge; T062 stays open until they are recorded.
 
-**Decided without asking — verdict**: [the owner's verdict on the lines of spec.md, plan.md and this file]
+**Decided without asking — verdict**: every line approved, none vetoed — owner, 2026-12-07 (20 lines in `spec.md`, 19 in `plan.md`, 76 in this file).
 
 ## Decided without asking
 
