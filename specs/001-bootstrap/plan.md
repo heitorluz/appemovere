@@ -131,7 +131,7 @@ No domain model change: `packages/domain` stays empty (FR-003). The feature intr
 
 ## Manual validation
 
-- [ ] **MV1** VS Code recommendations — open a fresh clone in VS Code — the prompt lists exactly the FR-040 extensions and marks `msjsdiag.vscode-react-native` as unwanted.
+- [x] **MV1** VS Code recommendations — open a fresh clone in VS Code with no extensions installed and filter the Extensions view by `@recommended:workspace` — the list holds exactly the FR-040 extensions, and `msjsdiag.vscode-react-native` appears in no recommendation list (VS Code shows an unwanted recommendation only by leaving it out).
 - [ ] **MV2** Claude Code hook — in a Claude Code session, ask to create `synthetic.sqlite` and to edit a synthetic locale file containing "você deve" — the write is blocked with the data-file message; the edit returns the term finding.
 - [ ] **MV3** Codex hook — trust the project `.codex/` layer and its hooks with `/hooks`, then repeat MV2 in Codex — same results.
 - [ ] **MV4** GitHub settings (owner) — branch protection on `main` requiring every job of `gates.yml`; secret scanning with push protection on; every merge and every commit made on the web uses the no-reply address, chosen per operation (`gh pr merge --author-email` or the email selector of the merge box), since the account email stays public for the owner's other projects (owner, 2026-12-07) — the settings page shows the protection and the scanning enabled, and the merge commit of this feature has the no-reply author.
