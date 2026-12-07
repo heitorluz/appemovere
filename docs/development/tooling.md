@@ -89,9 +89,13 @@ The sync checks the sources first (names in kebab-case, never starting with `spe
 
 These are repository settings, applied by the owner on GitHub (manual validation MV4 of `bootstrap`):
 
-- Branch protection on `main`, requiring every job of `gates.yml`: `types-lint-format`, `tests`, `architecture`, `constitution`, `terms`, `leaks` and `ai-sync`.
+- Branch protection on `main`, requiring every job of `gates.yml`: `types-lint-format`, `tests`, `architecture`, `constitution`, `terms`, `leaks` and `ai-sync`, with the branch up to date, through a pull request, for admins too.
 - Secret scanning with push protection turned on.
-- The account email kept private, so commits and merges made on the web use the no-reply address.
+
+The account email stays public, so a commit that GitHub creates would carry it. The pre-commit hook covers commits made from the command line; a commit made on GitHub needs the no-reply address chosen each time:
+
+- Merge a pull request with `gh pr merge <number> --merge --author-email "<id>+<user>@users.noreply.github.com"`, or pick the no-reply address in the email selector of the merge box.
+- Edit files on the website only with the no-reply address picked in the same selector.
 
 ## Editor
 
