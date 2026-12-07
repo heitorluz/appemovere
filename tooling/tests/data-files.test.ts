@@ -1,4 +1,4 @@
-import { readFileSync, writeFileSync } from 'node:fs';
+import { mkdirSync, readFileSync, rmSync, symlinkSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
@@ -134,5 +134,29 @@ describe('data-files.ts in a repository (plan Contract)', () => {
 
     expect(result.status).toBe(1);
     expect(result.stdout).toContain('notes.bin leaks/database-header');
+  });
+
+  it('reads no content through a tracked symlink to a folder', () => {
+    mkdirSync(join(repository, 'vendor'));
+    writeFileSync(join(repository, 'vendor/clean.ts'), 'export {};\n');
+    symlinkSync('vendor', join(repository, 'linked'));
+    git(repository, 'add', 'clean.ts', 'vendor/clean.ts', 'linked');
+    git(repository, 'commit', '--quiet', '-m', 'test: synthetic commit');
+
+    const result = runScript(script, [], { cwd: repository });
+
+    expect(result.stderr).toBe('');
+    expect(result.status).toBe(0);
+  });
+
+  it('skips a tracked file that is missing from the worktree', () => {
+    git(repository, 'add', 'clean.ts');
+    git(repository, 'commit', '--quiet', '-m', 'test: synthetic commit');
+    rmSync(join(repository, 'clean.ts'));
+
+    const result = runScript(script, [], { cwd: repository });
+
+    expect(result.stderr).toBe('');
+    expect(result.status).toBe(0);
   });
 });

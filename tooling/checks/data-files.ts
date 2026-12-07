@@ -2,7 +2,7 @@
 // files by name and SQLite databases by content. `--staged` checks the index, including
 // force-added files; without it, every tracked file.
 import { execFileSync } from 'node:child_process';
-import { closeSync, openSync, readFileSync, readSync } from 'node:fs';
+import { closeSync, lstatSync, openSync, readFileSync, readSync } from 'node:fs';
 import { basename, join } from 'node:path';
 
 import { exitCodeFor, type Finding, formatFindings } from '../lib/findings.ts';
@@ -100,9 +100,13 @@ function readStagedHead(root: string, path: string): Buffer {
   return blob.subarray(0, headerLength);
 }
 
+// Only a regular file has content to read: git stores a symlink as its target path and a
+// submodule as a commit id, and a tracked file deleted from the worktree has nothing left.
 function readWorkingHead(root: string, path: string): Buffer {
+  const file = join(root, path);
+  if (lstatSync(file, { throwIfNoEntry: false })?.isFile() !== true) return Buffer.alloc(0);
   const head = Buffer.alloc(headerLength);
-  const descriptor = openSync(join(root, path), 'r');
+  const descriptor = openSync(file, 'r');
   try {
     return head.subarray(0, readSync(descriptor, head, 0, headerLength, 0));
   } finally {
