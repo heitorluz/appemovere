@@ -57,3 +57,4 @@ They override anything above that conflicts with them.
 When you report on the code or the documents, cite the principle by its Roman ID (for example,
 "violates II: fixture copied from a real entry") and the file and line.
 """
+# MV6 (bootstrap): synthetic drift for the ai-sync job. Never merge.
