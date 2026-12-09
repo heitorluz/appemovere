@@ -33,7 +33,7 @@ A psychologist or psychiatrist who receives, outside the app, a file prepared an
    - **Regular (default)**: mood, anxiety and energy; one answer is enough to save.
    - **Detailed**: also hours of sleep and a note.
 2. No text field is required, and the **"Agora não"** ("Not now") button skips the entry with no consequence.
-3. Optionally, the person picks the emotion on the feelings wheel (the core feeling and, if they want, the closest word; see [UI and UX](14-ui-ux.md)), indicates the context and writes a note. This applies in every mode; in Regular mode, the emotion alone is not enough to save (one of the three ratings is, SP-01).
+3. Optionally, the person picks the emotion on the feelings wheel (the core feeling and, if they want, the closest word; see [UI and UX](14-ui-ux.md)), indicates the context and writes a note. This applies in every mode; in Regular mode, the emotion alone is not enough to save (one of the three ratings is, SP-01). These details open one question at a time (where, with whom, emotion, hours of sleep in Detailed mode, note), and "Registrar" ("Save") is always at the end (see [UI and UX](14-ui-ux.md)).
 4. After saving, the app only shows "Registrado" ("Saved"): no chart or insight at that moment.
 5. Reminders only in the morning and in the evening, and only if the person wants them. Extra entries are allowed, but not requested.
 6. **Evening log (optional):** "O que teve hoje?" ("What happened today?"). One tap on each tag from the closed list of daily factors (see [Insights and AI](08-insights-and-ai.md)), or "nada hoje" ("nothing today") when none happened. There is no streak to lose.
