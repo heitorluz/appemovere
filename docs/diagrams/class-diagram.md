@@ -40,6 +40,7 @@ The app's domain model: the entities in [Domain model](../product/04-domain-mode
 | `HelpResource` with several `HelpChannel`s | J4 (CVV has a call and a chat; UPA is in person) | One contact per resource is not enough |
 | Enums and `Score` without association lines | Process | The type already appears in the attribute; fewer crossing lines |
 | Phase 3 only with `Intervention`; Routine and Billing without classes | [Domain model](../product/04-domain-model.md) (only `Intervention` is described) | No model the specification does not have |
+| `UserProfile.theme` (automatic, light or dark) | [UI and UX](../product/14-ui-ux.md) (dark mode; screen 10 of prototype v1.1) | A local preference, like the others in the profile |
 | Infrastructure left out (encrypted database, keys, remote configuration, notifications, export) | [Domain model](../product/04-domain-model.md): infrastructure, not a bounded context | This is a domain diagram |
 
 ## Product rules and where they live in the model
@@ -69,7 +70,7 @@ They appear in attributes but either have no rule of their own in the specificat
 | `Threshold` | Threshold of a continuous factor (e.g., less than 6 h of sleep), set by the clinical co-author and never adjusted automatically | Value to set with the co-author |
 | `ValidationResult`, `TemplateVersion`, `ModelVersion` | Validator result and versions kept in the card | Plain |
 | `ExcerptSource`, `Excerpt`, `Draft`, `NeedId` | A cut excerpt and its source, an AI draft, and the need chosen from a list | Phase 2 only |
-| `Region`, `Language`, `AccessibilityPrefs`, `NotificationPrefs` | Local preferences | Detail in the settings spec |
+| `Region`, `Language`, `AccessibilityPrefs`, `NotificationPrefs`, `Theme` | Local preferences (`Theme`: automatic, light or dark) | Detail in the settings spec |
 | `Contact`, `Phone`, `ChatUrl` | Contacts in the support plan and the help resources | Plain |
 | `Review` | Record of the clinical review of an `Intervention` | Phase 3 only |
 | `ConsentPurpose`, `ProcessingState` | Consent purposes and journal states | Open (questions 5 and 6) |
